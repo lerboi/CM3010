@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popularity Analysis - Spotify Tracks Database</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                Spotify Tracks DB
+            </a>
+            <ul class="navbar-nav">
+                <li><a href="/" class="nav-link">Dashboard</a></li>
+                <li><a href="/genres" class="nav-link">Genres</a></li>
+                <li><a href="/popularity-analysis" class="nav-link active">Popularity</a></li>
+                <li><a href="/artists" class="nav-link">Artists</a></li>
+                <li><a href="/explicit-analysis" class="nav-link">Explicit</a></li>
+                <li><a href="/energy-acoustic" class="nav-link">Energy/Acoustic</a></li>
+                <li><a href="/search" class="nav-link">Search</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container" style="padding-top: 2rem;">
+        <div class="card">
+            <div class="card-header">
+                <h1 class="card-title">Q2: Popularity vs Audio Features</h1>
+            </div>
+            <p>Is there a correlation between danceability/energy and track popularity?</p>
+            <p class="text-muted">Tracks are grouped by popularity brackets to reveal patterns in audio characteristics.</p>
+        </div>
+
+        <div class="card">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Popularity Bracket</th>
+                            <th>Track Count</th>
+                            <th>Avg Danceability</th>
+                            <th>Avg Energy</th>
+                            <th>Avg Valence</th>
+                            <th>Avg Acousticness</th>
+                            <th>Avg Loudness</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% brackets.forEach((bracket) => { %>
+                        <tr>
+                            <td><strong><%= bracket.popularity_bracket %></strong></td>
+                            <td><%= bracket.track_count.toLocaleString() %></td>
+                            <td>
+                                <div class="progress-bar">
+                                    <div class="progress-fill danceability" style="width: <%= bracket.avg_danceability * 100 %>%"></div>
+                                </div>
+                                <small><%= bracket.avg_danceability %></small>
+                            </td>
+                            <td>
+                                <div class="progress-bar">
+                                    <div class="progress-fill energy" style="width: <%= bracket.avg_energy * 100 %>%"></div>
+                                </div>
+                                <small><%= bracket.avg_energy %></small>
+                            </td>
+                            <td>
+                                <div class="progress-bar">
+                                    <div class="progress-fill valence" style="width: <%= bracket.avg_valence * 100 %>%"></div>
+                                </div>
+                                <small><%= bracket.avg_valence %></small>
+                            </td>
+                            <td>
+                                <div class="progress-bar">
+                                    <div class="progress-fill acousticness" style="width: <%= bracket.avg_acousticness * 100 %>%"></div>
+                                </div>
+                                <small><%= bracket.avg_acousticness %></small>
+                            </td>
+                            <td><%= bracket.avg_loudness %> dB</td>
+                        </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Visual Summary -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Finding</div>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem;">Higher popularity tracks tend to have <strong class="text-primary">higher danceability</strong></p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Finding</div>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem;">Energy levels are <strong class="text-primary">positively correlated</strong> with popularity</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Finding</div>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem;">Acousticness is <strong class="text-primary">inversely related</strong> to popularity</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Key Insights</h3>
+            <ul style="color: var(--text-secondary); padding-left: 1.5rem;">
+                <li>Very popular tracks (80-100) have the highest average danceability and energy</li>
+                <li>There is a clear positive correlation between danceability/energy and popularity</li>
+                <li>Acoustic tracks tend to be less popular in mainstream contexts</li>
+                <li>Loudness also correlates positively with popularity</li>
+            </ul>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>CM3010 Midterm Assessment - Spotify Tracks Database</p>
+        </div>
+    </footer>
+</body>
+</html>

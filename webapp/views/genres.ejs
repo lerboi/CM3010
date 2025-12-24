@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genre Analysis - Spotify Tracks Database</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                Spotify Tracks DB
+            </a>
+            <ul class="navbar-nav">
+                <li><a href="/" class="nav-link">Dashboard</a></li>
+                <li><a href="/genres" class="nav-link active">Genres</a></li>
+                <li><a href="/popularity-analysis" class="nav-link">Popularity</a></li>
+                <li><a href="/artists" class="nav-link">Artists</a></li>
+                <li><a href="/explicit-analysis" class="nav-link">Explicit</a></li>
+                <li><a href="/energy-acoustic" class="nav-link">Energy/Acoustic</a></li>
+                <li><a href="/search" class="nav-link">Search</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container" style="padding-top: 2rem;">
+        <div class="card">
+            <div class="card-header">
+                <h1 class="card-title">Q1: Genre Popularity Analysis</h1>
+            </div>
+            <p>Which genres have the highest average popularity, and what audio characteristics do they share?</p>
+            <p class="text-muted">This table shows all <%= genres.length %> genres ranked by average popularity, along with their key audio characteristics.</p>
+        </div>
+
+        <div class="card">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Genre</th>
+                            <th>Tracks</th>
+                            <th>Avg Popularity</th>
+                            <th>Danceability</th>
+                            <th>Energy</th>
+                            <th>Valence</th>
+                            <th>Acousticness</th>
+                            <th>Tempo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% genres.forEach((genre, index) => { %>
+                        <tr>
+                            <td>
+                                <span class="rank <%= index < 3 ? 'top-3' : '' %>"><%= index + 1 %></span>
+                            </td>
+                            <td><strong><%= genre.genre_name %></strong></td>
+                            <td><%= genre.track_count %></td>
+                            <td>
+                                <span class="badge badge-popularity"><%= genre.avg_popularity %></span>
+                            </td>
+                            <td>
+                                <div class="progress-bar">
+                                    <div class="progress-fill danceability" style="width: <%= genre.avg_danceability * 100 %>%"></div>
+                                </div>
+                                <small class="text-muted"><%= genre.avg_danceability %></small>
+                            </td>
+                            <td>
+                                <div class="progress-bar">
+                                    <div class="progress-fill energy" style="width: <%= genre.avg_energy * 100 %>%"></div>
+                                </div>
+                                <small class="text-muted"><%= genre.avg_energy %></small>
+                            </td>
+                            <td>
+                                <div class="progress-bar">
+                                    <div class="progress-fill valence" style="width: <%= genre.avg_valence * 100 %>%"></div>
+                                </div>
+                                <small class="text-muted"><%= genre.avg_valence %></small>
+                            </td>
+                            <td>
+                                <div class="progress-bar">
+                                    <div class="progress-fill acousticness" style="width: <%= genre.avg_acousticness * 100 %>%"></div>
+                                </div>
+                                <small class="text-muted"><%= genre.avg_acousticness %></small>
+                            </td>
+                            <td><%= genre.avg_tempo %> BPM</td>
+                        </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Key Insights</h3>
+            <ul style="color: var(--text-secondary); padding-left: 1.5rem;">
+                <li>Popular genres tend to have higher danceability and energy scores</li>
+                <li>The most popular genres share characteristics that make them suitable for mainstream audiences</li>
+                <li>Acoustic genres typically have lower popularity but serve niche audiences</li>
+            </ul>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>CM3010 Midterm Assessment - Spotify Tracks Database</p>
+        </div>
+    </footer>
+</body>
+</html>

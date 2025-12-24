@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Tracks - Spotify Tracks Database</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                Spotify Tracks DB
+            </a>
+            <ul class="navbar-nav">
+                <li><a href="/" class="nav-link">Dashboard</a></li>
+                <li><a href="/genres" class="nav-link">Genres</a></li>
+                <li><a href="/popularity-analysis" class="nav-link">Popularity</a></li>
+                <li><a href="/artists" class="nav-link">Artists</a></li>
+                <li><a href="/explicit-analysis" class="nav-link">Explicit</a></li>
+                <li><a href="/energy-acoustic" class="nav-link">Energy/Acoustic</a></li>
+                <li><a href="/search" class="nav-link active">Search</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container" style="padding-top: 2rem;">
+        <div class="card">
+            <div class="card-header">
+                <h1 class="card-title">🔍 Search Tracks</h1>
+            </div>
+            <p>Search for tracks by name or artist, and filter by genre.</p>
+            
+            <form action="/search" method="GET" class="search-form">
+                <div class="form-group">
+                    <label for="search">Track or Artist Name</label>
+                    <input type="text" id="search" name="q" value="<%= searchTerm %>" placeholder="Enter track or artist name...">
+                </div>
+                <div class="form-group">
+                    <label for="genre">Filter by Genre</label>
+                    <select id="genre" name="genre">
+                        <option value="">All Genres</option>
+                        <% genres.forEach((genre) => { %>
+                        <option value="<%= genre.genre_id %>" <%= genreFilter == genre.genre_id ? 'selected' : '' %>>
+                            <%= genre.genre_name %>
+                        </option>
+                        <% }); %>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Search</button>
+            </form>
+        </div>
+
+        <% if (tracks.length > 0) { %>
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Search Results</h2>
+                <span class="text-muted"><%= tracks.length %> tracks found</span>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Track Name</th>
+                            <th>Artist(s)</th>
+                            <th>Album</th>
+                            <th>Genre</th>
+                            <th>Popularity</th>
+                            <th>Danceability</th>
+                            <th>Energy</th>
+                            <th>Explicit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% tracks.forEach((track) => { %>
+                        <tr>
+                            <td>
+                                <a href="/track/<%= track.track_id %>"><strong><%= track.track_name %></strong></a>
+                            </td>
+                            <td><%= track.artists %></td>
+                            <td class="text-muted"><%= track.album_name %></td>
+                            <td><%= track.genre_name %></td>
+                            <td><span class="badge badge-popularity"><%= track.popularity %></span></td>
+                            <td>
+                                <div class="progress-bar">
+                                    <div class="progress-fill danceability" style="width: <%= track.danceability * 100 %>%"></div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="progress-bar">
+                                    <div class="progress-fill energy" style="width: <%= track.energy * 100 %>%"></div>
+                                </div>
+                            </td>
+                            <td>
+                                <% if (track.explicit) { %>
+                                <span class="badge badge-explicit">E</span>
+                                <% } %>
+                            </td>
+                        </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <% } else if (searchTerm || genreFilter) { %>
+        <div class="card">
+            <p class="text-center text-muted">No tracks found matching your search criteria.</p>
+        </div>
+        <% } %>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>CM3010 Midterm Assessment - Spotify Tracks Database</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explicit Content Analysis - Spotify Tracks Database</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                Spotify Tracks DB
+            </a>
+            <ul class="navbar-nav">
+                <li><a href="/" class="nav-link">Dashboard</a></li>
+                <li><a href="/genres" class="nav-link">Genres</a></li>
+                <li><a href="/popularity-analysis" class="nav-link">Popularity</a></li>
+                <li><a href="/artists" class="nav-link">Artists</a></li>
+                <li><a href="/explicit-analysis" class="nav-link active">Explicit</a></li>
+                <li><a href="/energy-acoustic" class="nav-link">Energy/Acoustic</a></li>
+                <li><a href="/search" class="nav-link">Search</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container" style="padding-top: 2rem;">
+        <div class="card">
+            <div class="card-header">
+                <h1 class="card-title">Q4: Explicit Content Analysis</h1>
+            </div>
+            <p>How do explicit vs non-explicit tracks compare in terms of popularity and genre distribution?</p>
+        </div>
+
+        <!-- Overall Comparison -->
+        <h2 class="mt-3">Overall Comparison</h2>
+        <div class="stats-grid">
+            <% overall.forEach((item) => { %>
+            <div class="stat-card">
+                <div class="stat-value"><%= item.track_count.toLocaleString() %></div>
+                <div class="stat-label"><%= item.content_type %> Tracks</div>
+                <p class="text-muted mt-1" style="font-size: 0.875rem;"><%= item.percentage %>% of total</p>
+            </div>
+            <% }); %>
+        </div>
+
+        <div class="card">
+            <h3>Audio Feature Comparison</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Content Type</th>
+                            <th>Track Count</th>
+                            <th>Avg Popularity</th>
+                            <th>Avg Danceability</th>
+                            <th>Avg Energy</th>
+                            <th>Avg Speechiness</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% overall.forEach((item) => { %>
+                        <tr>
+                            <td>
+                                <span class="badge <%= item.content_type === 'Explicit' ? 'badge-explicit' : 'badge-clean' %>">
+                                    <%= item.content_type %>
+                                </span>
+                            </td>
+                            <td><%= item.track_count.toLocaleString() %></td>
+                            <td><span class="badge badge-popularity"><%= item.avg_popularity %></span></td>
+                            <td><%= item.avg_danceability %></td>
+                            <td><%= item.avg_energy %></td>
+                            <td><%= item.avg_speechiness %></td>
+                        </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Genre Distribution -->
+        <h2 class="mt-3">Explicit Content by Genre</h2>
+        <div class="card">
+            <p class="text-muted">Genres with the highest percentage of explicit tracks</p>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Genre</th>
+                            <th>Total Tracks</th>
+                            <th>Explicit Tracks</th>
+                            <th>Explicit %</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% byGenre.forEach((genre, index) => { %>
+                        <tr>
+                            <td>
+                                <span class="rank <%= index < 3 ? 'top-3' : '' %>"><%= index + 1 %></span>
+                            </td>
+                            <td><strong><%= genre.genre_name %></strong></td>
+                            <td><%= genre.total_tracks %></td>
+                            <td><%= genre.explicit_count %></td>
+                            <td>
+                                <div class="progress-bar" style="background: var(--surface-lighter);">
+                                    <div class="progress-fill" style="width: <%= genre.explicit_pct %>%; background: var(--error);"></div>
+                                </div>
+                                <small><%= genre.explicit_pct %>%</small>
+                            </td>
+                        </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Key Insights</h3>
+            <ul style="color: var(--text-secondary); padding-left: 1.5rem;">
+                <li>Explicit content is more prevalent in certain genres like hip-hop, rap, and R&B</li>
+                <li>Explicit tracks tend to have higher speechiness values</li>
+                <li>Popularity levels may vary between explicit and clean versions of similar content</li>
+            </ul>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>CM3010 Midterm Assessment - Spotify Tracks Database</p>
+        </div>
+    </footer>
+</body>
+</html>

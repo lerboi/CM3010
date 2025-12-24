@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy vs Acoustic - Spotify Tracks Database</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                Spotify Tracks DB
+            </a>
+            <ul class="navbar-nav">
+                <li><a href="/" class="nav-link">Dashboard</a></li>
+                <li><a href="/genres" class="nav-link">Genres</a></li>
+                <li><a href="/popularity-analysis" class="nav-link">Popularity</a></li>
+                <li><a href="/artists" class="nav-link">Artists</a></li>
+                <li><a href="/explicit-analysis" class="nav-link">Explicit</a></li>
+                <li><a href="/energy-acoustic" class="nav-link active">Energy/Acoustic</a></li>
+                <li><a href="/search" class="nav-link">Search</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container" style="padding-top: 2rem;">
+        <div class="card">
+            <div class="card-header">
+                <h1 class="card-title">Q5: Energy vs Acoustic Analysis</h1>
+            </div>
+            <p>What are the characteristics of the most 'energetic' genres vs the most 'acoustic' genres?</p>
+        </div>
+
+        <div class="comparison-grid">
+            <!-- Energetic Genres -->
+            <div class="comparison-card">
+                <div class="comparison-header energetic">Top 10 Most Energetic Genres</div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Genre</th>
+                                <th>Energy</th>
+                                <th>Loudness</th>
+                                <th>Tempo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% energetic.forEach((genre, index) => { %>
+                            <tr>
+                                <td><span class="rank <%= index < 3 ? 'top-3' : '' %>"><%= index + 1 %></span></td>
+                                <td><strong><%= genre.genre_name %></strong></td>
+                                <td>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill energy" style="width: <%= genre.avg_energy * 100 %>%;"></div>
+                                    </div>
+                                    <small><%= genre.avg_energy %></small>
+                                </td>
+                                <td><%= genre.avg_loudness %> dB</td>
+                                <td><%= genre.avg_tempo %> BPM</td>
+                            </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Acoustic Genres -->
+            <div class="comparison-card">
+                <div class="comparison-header acoustic">Top 10 Most Acoustic Genres</div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Genre</th>
+                                <th>Acoustic</th>
+                                <th>Instrumental</th>
+                                <th>Tempo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% acoustic.forEach((genre, index) => { %>
+                            <tr>
+                                <td><span class="rank <%= index < 3 ? 'top-3' : '' %>"><%= index + 1 %></span></td>
+                                <td><strong><%= genre.genre_name %></strong></td>
+                                <td>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill acousticness" style="width: <%= genre.avg_acousticness * 100 %>%;"></div>
+                                    </div>
+                                    <small><%= genre.avg_acousticness %></small>
+                                </td>
+                                <td><%= genre.avg_instrumentalness %></td>
+                                <td><%= genre.avg_tempo %> BPM</td>
+                            </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <h3>Key Insights</h3>
+            <ul style="color: var(--text-secondary); padding-left: 1.5rem;">
+                <li>Energetic genres (metal, hardcore, EDM) have higher loudness and faster tempos</li>
+                <li>Acoustic genres (classical, ambient, sleep) have higher instrumentalness</li>
+                <li>There is a clear inverse relationship between energy and acousticness</li>
+                <li>Genre classification strongly correlates with audio feature profiles</li>
+            </ul>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>CM3010 Midterm Assessment - Spotify Tracks Database</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Artists - Spotify Tracks Database</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                Spotify Tracks DB
+            </a>
+            <ul class="navbar-nav">
+                <li><a href="/" class="nav-link">Dashboard</a></li>
+                <li><a href="/genres" class="nav-link">Genres</a></li>
+                <li><a href="/popularity-analysis" class="nav-link">Popularity</a></li>
+                <li><a href="/artists" class="nav-link active">Artists</a></li>
+                <li><a href="/explicit-analysis" class="nav-link">Explicit</a></li>
+                <li><a href="/energy-acoustic" class="nav-link">Energy/Acoustic</a></li>
+                <li><a href="/search" class="nav-link">Search</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container" style="padding-top: 2rem;">
+        <div class="card">
+            <div class="card-header">
+                <h1 class="card-title">🎤 Q3: Top Artists Analysis</h1>
+            </div>
+            <p>Which artists have the most tracks in the dataset, and what is their average popularity rating?</p>
+            <p class="text-muted">This query demonstrates the many-to-many relationship between tracks and artists via the junction table.</p>
+        </div>
+
+        <div class="card">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Artist Name</th>
+                            <th>Track Count</th>
+                            <th>Avg Popularity</th>
+                            <th>Avg Danceability</th>
+                            <th>Avg Energy</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% artists.forEach((artist, index) => { %>
+                        <tr>
+                            <td>
+                                <span class="rank <%= index < 3 ? 'top-3' : '' %>"><%= index + 1 %></span>
+                            </td>
+                            <td><strong><%= artist.artist_name %></strong></td>
+                            <td><%= artist.track_count %></td>
+                            <td>
+                                <span class="badge badge-popularity"><%= artist.avg_popularity %></span>
+                            </td>
+                            <td>
+                                <div class="progress-bar">
+                                    <div class="progress-fill danceability" style="width: <%= artist.avg_danceability * 100 %>%"></div>
+                                </div>
+                                <small class="text-muted"><%= artist.avg_danceability %></small>
+                            </td>
+                            <td>
+                                <div class="progress-bar">
+                                    <div class="progress-fill energy" style="width: <%= artist.avg_energy * 100 %>%"></div>
+                                </div>
+                                <small class="text-muted"><%= artist.avg_energy %></small>
+                            </td>
+                        </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>SQL Query Used</h3>
+            <pre style="background: var(--surface-light); padding: 1rem; border-radius: var(--border-radius); overflow-x: auto; font-size: 0.85rem; color: var(--text-secondary);">
+SELECT 
+    a.artist_name,
+    COUNT(DISTINCT ta.track_id) AS track_count,
+    ROUND(AVG(t.popularity), 2) AS avg_popularity
+FROM Artist a
+JOIN Track_Artist ta ON a.artist_id = ta.artist_id
+JOIN Track t ON ta.track_id = t.track_id
+GROUP BY a.artist_id, a.artist_name
+ORDER BY track_count DESC</pre>
+            <p class="text-muted mt-2">This query demonstrates the M:N relationship via the Track_Artist junction table.</p>
+        </div>
+
+        <div class="card">
+            <h3>Key Insights</h3>
+            <ul style="color: var(--text-secondary); padding-left: 1.5rem;">
+                <li>Prolific artists don't always have the highest average popularity</li>
+                <li>Some artists maintain consistent audio characteristics across their tracks</li>
+                <li>The junction table enables accurate counting of tracks per artist, including collaborations</li>
+            </ul>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>CM3010 Midterm Assessment - Spotify Tracks Database</p>
+        </div>
+    </footer>
+</body>
+</html>

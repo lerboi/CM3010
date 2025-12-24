@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= track.track_name %> - Spotify Tracks Database</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                Spotify Tracks DB
+            </a>
+            <ul class="navbar-nav">
+                <li><a href="/" class="nav-link">Dashboard</a></li>
+                <li><a href="/genres" class="nav-link">Genres</a></li>
+                <li><a href="/popularity-analysis" class="nav-link">Popularity</a></li>
+                <li><a href="/artists" class="nav-link">Artists</a></li>
+                <li><a href="/explicit-analysis" class="nav-link">Explicit</a></li>
+                <li><a href="/energy-acoustic" class="nav-link">Energy/Acoustic</a></li>
+                <li><a href="/search" class="nav-link">Search</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container" style="padding-top: 2rem;">
+        <div class="card">
+            <p><a href="/search">← Back to Search</a></p>
+            
+            <div class="track-header">
+                <div class="track-info">
+                    <h1><%= track.track_name %></h1>
+                    <div class="track-meta">
+                        <span><%= track.artists %></span>
+                        <span><%= track.album_name %></span>
+                        <span><%= track.genre_name %></span>
+                        <% if (track.explicit) { %>
+                        <span class="badge badge-explicit">Explicit</span>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value"><%= track.popularity %></div>
+                <div class="stat-label">Popularity</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value"><%= Math.floor(track.duration_ms / 60000) %>:<%= String(Math.floor((track.duration_ms % 60000) / 1000)).padStart(2, '0') %></div>
+                <div class="stat-label">Duration</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value"><%= track.tempo %></div>
+                <div class="stat-label">BPM</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value"><%= track.time_signature %>/4</div>
+                <div class="stat-label">Time Signature</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Audio Features</h2>
+            <div class="audio-features">
+                <div class="feature-item">
+                    <div class="feature-value"><%= track.danceability %></div>
+                    <div class="feature-label">Danceability</div>
+                    <div class="progress-bar mt-1">
+                        <div class="progress-fill danceability" style="width: <%= track.danceability * 100 %>%"></div>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-value"><%= track.energy %></div>
+                    <div class="feature-label">Energy</div>
+                    <div class="progress-bar mt-1">
+                        <div class="progress-fill energy" style="width: <%= track.energy * 100 %>%"></div>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-value"><%= track.valence %></div>
+                    <div class="feature-label">Valence</div>
+                    <div class="progress-bar mt-1">
+                        <div class="progress-fill valence" style="width: <%= track.valence * 100 %>%"></div>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-value"><%= track.acousticness %></div>
+                    <div class="feature-label">Acousticness</div>
+                    <div class="progress-bar mt-1">
+                        <div class="progress-fill acousticness" style="width: <%= track.acousticness * 100 %>%"></div>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-value"><%= track.speechiness %></div>
+                    <div class="feature-label">Speechiness</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-value"><%= track.instrumentalness %></div>
+                    <div class="feature-label">Instrumentalness</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-value"><%= track.liveness %></div>
+                    <div class="feature-label">Liveness</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-value"><%= track.loudness %> dB</div>
+                    <div class="feature-label">Loudness</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Technical Details</h3>
+            <table>
+                <tr>
+                    <td><strong>Track ID</strong></td>
+                    <td class="text-muted"><%= track.track_id %></td>
+                </tr>
+                <tr>
+                    <td><strong>Musical Key</strong></td>
+                    <td><%= ['C', 'C#/Db', 'D', 'D#/Eb', 'E', 'F', 'F#/Gb', 'G', 'G#/Ab', 'A', 'A#/Bb', 'B'][track.music_key] || 'Unknown' %></td>
+                </tr>
+                <tr>
+                    <td><strong>Mode</strong></td>
+                    <td><%= track.mode === 1 ? 'Major' : 'Minor' %></td>
+                </tr>
+            </table>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>CM3010 Midterm Assessment - Spotify Tracks Database</p>
+        </div>
+    </footer>
+</body>
+</html>
